@@ -15,7 +15,7 @@ export const ui = {
     switchTo: 'Deutsch', switchLabel: 'Diese Seite auf Deutsch',
     hero: {
       rowA: ['Web & UI/UX', 'Campaigns', 'Videography', 'Social media', 'Animation', 'Print design'],
-      portfolio: '( portfolio 2014—26 )', tag: 'Design · Video · Web — Dortmund',
+      portfolio: '( portfolio 2027 )', tag: 'Design · Video · Web — Dortmund',
       seeWork: 'See the work', aboutMe: 'About me', teamed: 'Teamed up with', hi: 'Hi, I’m', intro: '. I design, film and build things. ',
       h1: 'designer and video editor', some: 'This is some of it.', resume: 'Résumé', cv: 'Download CV', now: 'Now', homeLabel: 'imfaiq, home',
     },
@@ -46,7 +46,7 @@ export const ui = {
     switchTo: 'English', switchLabel: 'View this page in English',
     hero: {
       rowA: ['Web & UI/UX', 'Kampagnen', 'Video', 'Social Media', 'Animation', 'Printdesign'],
-      portfolio: '( Portfolio 2014—26 )', tag: 'Design · Video · Web — Dortmund',
+      portfolio: '( Portfolio 2027 )', tag: 'Design · Video · Web — Dortmund',
       seeWork: 'Zu den Arbeiten', aboutMe: 'Über mich', teamed: 'Zusammengearbeitet mit', hi: 'Hi, ich bin', intro: '. Ich gestalte, filme und baue Dinge. ',
       h1: 'Designer und Videoeditor', some: 'Hier ist ein Teil davon.', resume: 'Lebenslauf', cv: 'Lebenslauf laden', now: 'Aktuell', homeLabel: 'imfaiq, Startseite',
     },

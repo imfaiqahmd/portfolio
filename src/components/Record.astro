@@ -6,7 +6,7 @@ const R = ui[lang].record;
 ---
 <section class="record" id="record">
   <div class="wrap">
-    <div class="cv">
+    <div class="cv" id="experience">
       <div class="cv__col">
         <h3 class="cv__h">{R.experience}</h3>
         <ol>
@@ -25,7 +25,7 @@ const R = ui[lang].record;
       </div>
     </div>
 
-    <div class="rec">
+    <div class="rec" id="good-days">
       <h3>{R.good}</h3>
       <div class="rec__row">
         {recognition.map((r) => (

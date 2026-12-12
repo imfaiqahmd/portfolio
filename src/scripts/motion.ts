@@ -22,6 +22,8 @@ const DECK = !reduced && window.innerWidth > 900 && window.innerHeight >= 560 &&
 if (DECK) document.documentElement.classList.add('deck');
 let lenis: Lenis | null = null;
 let deckGo: ((el: HTMLElement | number) => void) | null = null;
+let deckJump: ((el: HTMLElement) => void) | null = null;
+let deckCurrent: (() => HTMLElement | null) | null = null;
 if (!reduced && !DECK) {
   lenis = new Lenis({ duration: 1.1, easing: (t) => 1 - Math.pow(1 - t, 4), smoothWheel: true });
   lenis.on('scroll', ScrollTrigger.update);
@@ -537,6 +539,16 @@ function deck() {
     goY(Math.min(y, root.scrollHeight - window.innerHeight));
   };
 
+  deckJump = (el) => { // instant, used when switching language
+    root.classList.add('measuring');
+    const pi = pages.indexOf(el);
+    const y = el.matches('footer') ? root.scrollHeight : pi > -1 ? top(marks[pi]) : top(el);
+    root.classList.remove('measuring');
+    window.scrollTo({ top: Math.min(y, root.scrollHeight - window.innerHeight), behavior: 'instant' as ScrollBehavior });
+    paint();
+  };
+  deckCurrent = () => { const s = stops[here()]; return s ? (pages[s.page] ?? $('footer')) : null; };
+
   const blocked = () => root.style.overflow === 'hidden' || document.body.style.overflow === 'hidden';
   let acc = 0, accT = 0, lastWheel = 0;
   window.addEventListener('wheel', (e) => {
@@ -819,9 +831,47 @@ function mobileDock() {
 }
 
 /* ── Boot ──────────────────────────────────────────────────── */
+/* ── Language switch: keep your place, skip the intro, cross-fade ── */
+const RESUME_KEY = 'imfaiq-resume';
+const SPOTS = '#top, #about, [data-disc], #experience, #good-days, #contact';
+function currentSpot(): HTMLElement | null {
+  if (deckCurrent) return deckCurrent();
+  let cur: HTMLElement | null = null;
+  const line = window.innerHeight * 0.35;
+  $$(SPOTS).forEach((el) => { if (el.getBoundingClientRect().top <= line) cur = el; });
+  return cur;
+}
+function langLinks() {
+  $$<HTMLAnchorElement>('[data-lang-link]').forEach((a) => a.addEventListener('click', (e) => {
+    if (a.getAttribute('aria-current') === 'true') { e.preventDefault(); return; }
+    const spot = currentSpot();
+    const open = $('.acc.open');
+    try { sessionStorage.setItem(RESUME_KEY, JSON.stringify({ id: spot?.id || 'top', open: open?.id || null })); } catch {}
+  }));
+}
+function takeResume(): { id: string; open: string | null } | null {
+  try { const r = sessionStorage.getItem(RESUME_KEY); sessionStorage.removeItem(RESUME_KEY); return r ? JSON.parse(r) : null; } catch { return null; }
+}
+function resumeAt(r: { id: string; open: string | null }) {
+  const el = document.getElementById(r.id);
+  if (r.open && accOpen) { const o = document.getElementById(r.open); if (o) accOpen(o, false); }
+  if (!el || r.id === 'top') return;
+  const go = () => {
+    if (deckJump) return deckJump(el);
+    const y = el.matches('footer') ? document.documentElement.scrollHeight : el.getBoundingClientRect().top + window.scrollY - 80;
+    if (lenis) lenis.scrollTo(Math.max(0, y), { immediate: true, force: true }); else window.scrollTo(0, y);
+  };
+  go();
+  requestAnimationFrame(() => { go(); ScrollTrigger.refresh(); });
+  setTimeout(go, 500); // after late images settle
+}
+const RESUME = takeResume();
+if (RESUME) { $('[data-loader]')?.remove(); document.documentElement.classList.add('resumed'); }
+
 const boot = () => {
-  if (reduced) { document.documentElement.classList.add("no-scrub"); dock(); footReveal(); work(); accordions(); mobileDock(); lightbox(); return; }
-  intro();
+  langLinks();
+  if (reduced) { document.documentElement.classList.add("no-scrub"); dock(); footReveal(); work(); accordions(); mobileDock(); lightbox(); if (RESUME) resumeAt(RESUME); return; }
+  if (!RESUME) intro();
   heroDepth();
   scrollMotion();
   megaHover();
@@ -835,6 +885,7 @@ const boot = () => {
   accordions();
   mobileDock();
   requestAnimationFrame(() => ScrollTrigger.refresh());
+  if (RESUME) resumeAt(RESUME);
 };
 if (document.fonts?.ready) document.fonts.ready.then(boot); else boot();
 window.addEventListener('load', () => ScrollTrigger.refresh());

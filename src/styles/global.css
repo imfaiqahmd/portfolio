@@ -320,3 +320,8 @@ a.pill[download] .disc, a.pill[download] .disc svg { color: #fff !important; str
 .lb__c { position: absolute; bottom: 20px; left: 50%; translate: -50% 0; color: rgb(255 255 255 / .7); font-size: 12px; letter-spacing: .1em; }
 @media (max-width: 640px) { .lb__p, .lb__n { top: auto; bottom: 14px; translate: none; } .lb__p { left: 14px; } .lb__n { right: 14px; } }
 html[lang=de]:not(.deck) .disc .dh::after { content: 'Wischen →'; }
+
+/* language switch: soft cross-fade between the two pages (supported browsers) */
+@view-transition { navigation: auto; }
+::view-transition-old(root), ::view-transition-new(root) { animation-duration: .35s; animation-timing-function: ease; }
+@media (prefers-reduced-motion: reduce) { ::view-transition-old(root), ::view-transition-new(root) { animation: none; } }

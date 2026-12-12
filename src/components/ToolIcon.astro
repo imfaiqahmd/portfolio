@@ -1,0 +1,54 @@
+---
+// Recognisable app icons for the software switcher.
+// Adobe apps are drawn in Adobe's own tile style; web tools use their official marks (simple-icons).
+import { siWordpress, siElementor, siWoocommerce, siShopify } from 'simple-icons';
+interface Props { k: string }
+const { k } = Astro.props;
+const adobe: Record<string, [string, string, string]> = {
+  ps: ['Ps', '#001e36', '#31a8ff'],
+  ai: ['Ai', '#330000', '#ff9a00'],
+  pr: ['Pr', '#00005b', '#9999ff'],
+  ae: ['Ae', '#00005b', '#9999ff'],
+};
+const marks: Record<string, { path: string; bg: string }> = {
+  wordpress: { path: siWordpress.path, bg: '#21759b' },
+  elementor: { path: siElementor.path, bg: '#92003b' },
+  woocommerce: { path: siWoocommerce.path, bg: '#7f54b3' },
+  shopify: { path: siShopify.path, bg: '#5e8e3e' },
+};
+---
+{adobe[k] ? (
+  <span class="ti adobe" style={`--bg:${adobe[k][1]};--fg:${adobe[k][2]}`}><b>{adobe[k][0]}</b></span>
+) : marks[k] ? (
+  <span class="ti" style={`--bg:${marks[k].bg}`}><svg viewBox="0 0 24 24" aria-hidden="true"><path d={marks[k].path} fill="#fff" /></svg></span>
+) : k === 'figma' ? (
+  <span class="ti" style="--bg:#1e1e1e"><svg viewBox="0 0 38 57" aria-hidden="true" class="fg">
+    <path fill="#1abcfe" d="M19 28.5a9.5 9.5 0 1 1 19 0 9.5 9.5 0 0 1-19 0z"/>
+    <path fill="#0acf83" d="M0 47.5A9.5 9.5 0 0 1 9.5 38H19v9.5a9.5 9.5 0 1 1-19 0z"/>
+    <path fill="#ff7262" d="M19 0v19h9.5a9.5 9.5 0 1 0 0-19H19z"/>
+    <path fill="#f24e1e" d="M0 9.5A9.5 9.5 0 0 0 9.5 19H19V0H9.5A9.5 9.5 0 0 0 0 9.5z"/>
+    <path fill="#a259ff" d="M0 28.5A9.5 9.5 0 0 0 9.5 38H19V19H9.5A9.5 9.5 0 0 0 0 28.5z"/>
+  </svg></span>
+) : k === 'finalcut' ? (
+  <span class="ti" style="--bg:#141414"><svg viewBox="0 0 48 48" aria-hidden="true">
+    <defs><linearGradient id="fcg" x1="0" x2="1"><stop offset="0" stop-color="#ff5f6d"/><stop offset=".35" stop-color="#ffc371"/><stop offset=".65" stop-color="#47d1a8"/><stop offset="1" stop-color="#7b6cff"/></linearGradient></defs>
+    <rect x="8" y="20" width="32" height="20" rx="3" fill="#e9e9ea"/>
+    <path d="M8 13.5 38.5 8l1.2 6.5L9.2 20z" fill="url(#fcg)"/>
+    <path d="M14 12.4 17 18M22 11 25 16.6M30 9.5l3 5.6" stroke="#141414" stroke-width="2.4"/>
+    <path d="M14 30h20" stroke="#141414" stroke-width="2.4" stroke-linecap="round"/>
+  </svg></span>
+) : k === 'cubase' ? (
+  <span class="ti" style="--bg:#fff"><svg viewBox="0 0 48 48" aria-hidden="true">
+    <path d="M27 9 12 24l15 15 4-4-11-11 11-11z" fill="#c8102e"/>
+    <path d="M24.5 15.5a10 10 0 0 1 0 17" stroke="#c8102e" stroke-width="3.4" fill="none"/>
+    <circle cx="33" cy="24" r="4" fill="#c8102e"/>
+  </svg></span>
+) : null}
+
+<style>
+  .ti { display: grid; place-items: center; width: 100%; height: 100%; border-radius: 22%; background: var(--bg); box-shadow: inset 0 0 0 1px rgb(255 255 255 / .06); }
+  .ti svg { width: 58%; height: 58%; }
+  .ti svg.fg { width: 40%; }
+  .adobe { box-shadow: inset 0 0 0 2px var(--fg); container-type: inline-size; }
+  .adobe b { color: var(--fg); font-weight: 700; font-size: 40cqi; letter-spacing: -0.02em; font-family: 'Inter Tight Variable', sans-serif; }
+</style>

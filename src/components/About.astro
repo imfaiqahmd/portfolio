@@ -1,0 +1,92 @@
+---
+import { person, software } from '../data/site';
+import Arrow from './Arrow.astro';
+import ToolIcon from './ToolIcon.astro';
+const facts = ['Master’s at FH Dortmund', 'Werkstudent @ EasternGraphics', 'English C1 · German A2', 'Guitar on weekends'];
+const groups = ['All', 'Design', 'Video', 'Web'];
+---
+<section class="about" id="about">
+  <div class="wrap">
+    <div class="hello">
+      <div class="orbit" data-orbit>
+        <span class="orbit__ring" aria-hidden="true"></span>
+        <span class="orbit__ring in" aria-hidden="true"></span>
+        <div class="orbit__core" aria-live="polite">
+          <span class="core__icon" data-core-icon></span>
+          <b data-core-name>{software.length}</b>
+          <span data-core-use>programs I use every week</span>
+        </div>
+        <div class="orbit__spin" data-spin>
+          {software.map((t, i) => (
+            <span class="sat" style={`--a:${(360 / software.length) * i}deg`}>
+              <button class="dk" data-dk data-g={t.g} data-name={t.n} data-use={t.use} data-group={t.g} aria-label={`${t.n}: ${t.use}`}><ToolIcon k={t.k} /></button>
+            </span>
+          ))}
+        </div>
+      </div>
+      <div class="hello__text">
+        <p class="eyebrow" data-reveal>About</p>
+        <h2 class="h2" data-split>Hi, I’m <span class="hl">Faiq.</span></h2>
+        <p class="hello__p" data-reveal>Designer and video editor. Twelve years of making things — first in Karachi, now in Dortmund.</p>
+        <ul class="facts" data-reveal>{facts.map((f) => <li>{f}</li>)}</ul>
+        <div class="say" data-reveal>
+          <div class="switch" role="tablist" aria-label="Software">
+            {groups.map((g, i) => <button role="tab" aria-selected={i === 0 ? 'true' : 'false'} data-sw={g}>{g}</button>)}
+          </div>
+          <p class="say__v" aria-live="polite" data-say>Pick a group, or hover an icon.</p>
+        </div>
+        <div class="hello__btns" data-reveal>
+          <a href={person.cv} download class="pill sm">Download CV <span class="disc"><Arrow dir="down" /></span></a>
+          <button class="pill sm light out" data-copy={person.email}><span data-copy-text>Copy email</span><span class="disc">@</span></button>
+          <a href={person.socials[0].href} target="_blank" rel="noopener" class="pill sm light out">LinkedIn <span class="disc"><Arrow /></span></a>
+        </div>
+      </div>
+    </div>
+
+  </div>
+</section>
+
+<style>
+  .about { padding-block: clamp(90px, 10vw, 150px) clamp(40px, 5vw, 70px); border-radius: 34px 34px 0 0; box-shadow: 0 -30px 60px -30px rgb(0 0 0 / .25); overflow-x: clip; }
+  .hello { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); gap: clamp(32px, 5vw, 80px); align-items: center; }
+  .orbit { container-type: inline-size; position: relative; aspect-ratio: 1; width: min(100%, 500px); justify-self: center; }
+  .orbit__ring { position: absolute; left: 50%; top: 50%; translate: -50% -50%; border-radius: 50%; border: 1px dashed rgb(18 18 18 / .18); pointer-events: none; }
+    .orbit__ring { width: 84cqw; aspect-ratio: 1; }
+  .orbit__ring.in { width: 56cqw; border-style: solid; border-color: var(--line); background: var(--card); box-shadow: 0 30px 60px -30px rgb(0 0 0 / .25); }
+  .orbit__core { position: absolute; left: 50%; top: 50%; translate: -50% -50%; width: 50cqw; display: grid; justify-items: center; text-align: center; gap: 4px; z-index: 2; }
+  .core__icon { width: 15cqw; aspect-ratio: 1; font-size: 15cqw; display: none; margin-bottom: 6px; }
+  .core__icon.on { display: block; }
+  .orbit__core b { font-size: clamp(22px, 7cqw, 40px); letter-spacing: -0.04em; line-height: 1; }
+  .orbit__core span:last-child { font-size: clamp(12px, 3.2cqw, 15px); color: var(--muted); max-width: 18em; }
+  .orbit__spin { position: absolute; inset: 0; z-index: 4; pointer-events: none; animation: spin 70s linear infinite; }
+  .orbit.paused .orbit__spin, .orbit.paused .orbit__spin .dk { animation-play-state: paused; }
+  .sat { position: absolute; left: 50%; top: 50%; width: 0; height: 0; transform: rotate(var(--a)) translateX(var(--R)) rotate(calc(-1 * var(--a))); }
+  .sat { --R: 42cqw; }
+  .dk {
+    position: absolute; left: -26px; top: -26px; width: 52px; height: 52px; border: 0; padding: 0; border-radius: 15px; cursor: pointer; pointer-events: auto;
+    background: none; font-size: 52px;
+    box-shadow: 0 10px 20px -10px rgb(0 0 0 / .55); animation: spin 70s linear infinite reverse; transition: scale .3s var(--ease), box-shadow .3s, opacity .3s;
+  }
+  .dk.dim { opacity: .18; scale: .8; }
+  .dk:hover, .dk.on { scale: 1.25; box-shadow: 0 0 0 3px var(--paper), 0 0 0 5px var(--accent), 0 16px 26px -12px rgb(0 0 0 / .5); }
+  @keyframes spin { to { rotate: 360deg; } }
+  .say { display: grid; gap: 12px; justify-items: start; }
+  .switch { display: inline-flex; gap: 4px; padding: 4px; border-radius: 999px; background: var(--card); border: 1px solid var(--line); }
+  .switch button { border: 0; background: none; padding: 8px 16px; min-height: 38px; border-radius: 999px; font-weight: 600; font-size: 14px; color: var(--muted); transition: background .3s, color .3s; }
+  .switch button[aria-selected='true'] { background: var(--ink); color: #fff; }
+  .say__v { font-size: 18px; font-weight: 500; margin-top: 4px; min-height: 1.5em; }
+  .say__v :global(b) { color: var(--accent); }
+  .say__v :global(small) { font-family: var(--mono); font-size: 12px; color: var(--muted); margin-left: 10px; text-transform: uppercase; letter-spacing: .08em; }
+  .hello__text { display: grid; gap: 20px; }
+  .hello__p { font-size: clamp(19px, 1.6vw, 24px); line-height: 1.35; letter-spacing: -0.02em; max-width: 24em; }
+  .facts { list-style: none; margin: 0; padding: 0; display: flex; flex-wrap: wrap; gap: 8px; }
+  .facts li { font-size: 14px; font-weight: 500; padding: 7px 13px; border-radius: 999px; background: var(--card); border: 1px solid var(--line); }
+  .hello__btns { display: flex; flex-wrap: wrap; gap: 10px; margin-top: 6px; }
+  .pill.out { border: 1px solid var(--line); }
+  .pill.out .disc { background: var(--ink); color: #fff; font-weight: 700; }
+
+  @media (max-width: 860px) {
+    .hello { grid-template-columns: minmax(0, 1fr); }
+    .dk { width: 40px; height: 40px; left: -20px; top: -20px; font-size: 14px; border-radius: 11px; }
+    }
+</style>

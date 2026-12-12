@@ -1,0 +1,50 @@
+---
+import { person } from '../data/site';
+import Arrow from './Arrow.astro';
+const links = [
+  { href: '#work', label: 'Work', count: 6 },
+  { href: '#about', label: 'About' },
+  { href: '#contact', label: 'Contact' },
+];
+---
+<header class="nav" data-nav>
+  <div class="bar">
+    <a href="#top" class="logo">{person.logo}</a>
+    <nav aria-label="Main" class="links">
+      <ul>{links.map((l) => <li><a href={l.href}>{l.label}{l.count && <sup>{l.count}</sup>}</a></li>)}</ul>
+    </nav>
+    <button class="pill accent sm cta" data-copy={person.email}><span data-copy-text>Copy email</span> <span class="disc"><Arrow /></span></button>
+    <button class="burger" aria-expanded="false" aria-controls="drawer" data-burger><span class="sr">Menu</span><i></i><i></i></button>
+  </div>
+  <div class="drawer" id="drawer" data-drawer hidden>
+    <ul>{links.map((l, i) => <li><a href={l.href}><small class="mono">0{i + 1}</small>{l.label}</a></li>)}</ul>
+    <div class="drawer__foot">
+      <a href="#contact" class="pill accent">Say hallo <span class="disc"><Arrow /></span></a>
+      <p class="mono">{person.email}</p>
+    </div>
+  </div>
+</header>
+
+<style>
+  .nav { position: fixed; inset: 0 0 auto; z-index: 50; padding: 14px clamp(16px, 2vw, 28px); transform: translateY(-120%); transition: transform .6s var(--ease); pointer-events: none; }
+  .nav.is-on, .nav.is-open { transform: none; }
+  .bar { display: flex; align-items: center; gap: 16px; pointer-events: auto; }
+  .logo { font-weight: 700; font-size: 26px; letter-spacing: -0.05em; margin-right: auto; background: rgb(243 243 246 / .82); backdrop-filter: blur(12px); padding: 6px 14px; border-radius: 999px; }
+  .links ul { display: flex; list-style: none; margin: 0; padding: 6px; gap: 2px; background: rgb(253 253 255 / .82); backdrop-filter: blur(14px); border: 1px solid var(--line); border-radius: 999px; }
+  .links a { display: block; padding: 10px 18px; border-radius: 999px; font-weight: 500; font-size: 15px; transition: background .3s; }
+  .links a:hover { background: var(--paper-2); }
+  sup { font-family: var(--mono); font-size: 10px; color: var(--accent); margin-left: 3px; }
+  .burger { display: none; width: 48px; height: 48px; border-radius: 50%; border: 1px solid var(--line); background: var(--card); position: relative; }
+  .burger i { position: absolute; left: 15px; right: 15px; height: 1.5px; background: var(--ink); transition: transform .4s var(--ease); }
+  .burger i:first-of-type { top: 20px; } .burger i:last-of-type { top: 27px; }
+  .burger[aria-expanded='true'] i:first-of-type { transform: translateY(3.5px) rotate(45deg); }
+  .burger[aria-expanded='true'] i:last-of-type { transform: translateY(-3.5px) rotate(-45deg); }
+  .drawer { pointer-events: auto; position: fixed; inset: 0; z-index: -1; background: var(--paper); padding: 100px 22px 32px; display: flex; flex-direction: column; justify-content: space-between; }
+  .drawer[hidden] { display: none; }
+  .drawer ul { list-style: none; margin: 0; padding: 0; }
+  .drawer li { border-bottom: 1px solid var(--line); overflow: hidden; }
+  .drawer li a { display: flex; align-items: baseline; gap: 14px; padding: 16px 0; font-weight: 600; font-size: clamp(40px, 12vw, 64px); letter-spacing: -0.05em; line-height: 1; }
+  .drawer small { color: var(--accent); font-size: 12px; letter-spacing: 0; }
+  .drawer__foot { display: grid; gap: 16px; justify-items: start; }
+  @media (max-width: 900px) { .links, .cta { display: none; } .burger { display: block; } .nav { transform: none; } }
+</style>

@@ -1,0 +1,36 @@
+---
+import { person } from '../data/site';
+---
+<div class="loader" aria-hidden="true" data-loader>
+  <div class="loader__bg" data-loader-bg></div>
+  <div class="loader__mid">
+    <span class="liq" data-liq><span class="liq__ghost">{person.logo}</span><span class="liq__fill" data-liq-fill>{person.logo}</span></span>
+    <span class="loader__count mono" data-loader-count-wrap><span data-loader-count>00</span><i>%</i></span>
+  </div>
+</div>
+<style>
+  @property --lv { syntax: '<length>'; inherits: true; initial-value: 260px; }
+  @property --wx { syntax: '<length>'; inherits: true; initial-value: 0px; }
+  .loader { position: fixed; inset: 0; z-index: 100; display: none; pointer-events: none; }
+  :global(.js) .loader { display: block; animation: lhide 0s 6s forwards; }
+  @keyframes lhide { to { visibility: hidden; } }
+  .loader__bg { position: absolute; inset: 0; background: var(--paper); }
+  .loader__mid { position: absolute; inset: 0; display: grid; place-content: center; justify-items: center; }
+  .loader__count { justify-self: end; margin-top: -0.4em; margin-right: .6em; font-size: 13px; letter-spacing: .12em; color: var(--muted); font-variant-numeric: tabular-nums; }
+  .loader__count i { font-style: normal; color: var(--accent); margin-left: 2px; }
+  .liq { position: relative; display: inline-block; transform-origin: 0 0; font: 700 clamp(84px, 21vw, 210px)/1.05 var(--sans); letter-spacing: -0.05em; padding: 0 .05em .14em; will-change: transform, opacity; }
+  .liq__ghost { color: transparent; -webkit-text-stroke: 1.5px color-mix(in srgb, var(--ink) 20%, transparent); }
+  .liq__fill {
+    position: absolute; inset: 0; padding: inherit; color: transparent;
+    background-image:
+      url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='240' height='800'%3E%3Cpath d='M0 14 Q60 2 120 14 T240 14 V800 H0Z' fill='%23f42902'/%3E%3C/svg%3E"),
+      url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='240' height='800'%3E%3Cpath d='M0 14 Q60 26 120 14 T240 14 V800 H0Z' fill='%23ccff00'/%3E%3C/svg%3E");
+    background-repeat: repeat-x;
+    background-size: 240px 800px, 240px 800px;
+    background-position: var(--wx) var(--lv), calc(60px - var(--wx)) calc(var(--lv) - 14px);
+    -webkit-background-clip: text; background-clip: text;
+    animation: drift 2.6s linear infinite;
+  }
+  @keyframes drift { to { --wx: -240px; } }
+  @media (prefers-reduced-motion: reduce) { :global(.js) .loader { display: none; } }
+</style>

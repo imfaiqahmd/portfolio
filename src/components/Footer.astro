@@ -1,0 +1,69 @@
+---
+import { person } from '../data/site';
+import Arrow from './Arrow.astro';
+const base = [900, 900, 200, 900, 200, 900]; // resting weights for i-m-f-a-i-q
+---
+<footer class="foot" id="contact" data-foot>
+  <div class="wrap">
+    <div class="info">
+      <a href="#top" class="info__logo">{person.logo}</a>
+      <div><p class="avail"><span class="dot"></span>{person.now}</p><button class="info__mail uline" data-copy={person.email}><span data-copy-text>{person.email}</span></button></div>
+      <div><p>{person.short}</p><p class="dim">{person.location} · <a class="uline" href={person.socials[0].href} target="_blank" rel="noopener">LinkedIn ↗</a></p></div>
+    </div>
+
+    <div class="cta">
+      <h2 class="cta__h" data-split>Thanks for <span class="hl">scrolling.</span></h2>
+      <div class="cta__side">
+        <p class="cta__p">If something here clicked, say hallo.</p>
+        <button class="pill accent" data-copy={person.email}><span data-copy-text>Copy my email</span><span class="disc"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="9" y="9" width="12" height="12" rx="2"/><path d="M5 15V5a2 2 0 0 1 2-2h10"/></svg></span></button>
+        <p class="mono dim">{person.email}</p>
+      </div>
+    </div>
+
+  </div>
+
+  <div class="mega" data-mega aria-label={person.logo} role="img">
+    {person.logo.split('').map((c, i) => <span style={`--w:${base[i]}`} data-base={base[i]} aria-hidden="true">{c}</span>)}
+  </div>
+
+  <div class="wrap base">
+    <span>© 2026 {person.name}</span>
+    <button class="totop" data-totop>Back to top <span>↑</span></button>
+  </div>
+</footer>
+
+<style>
+  .foot.reveal { position: sticky; bottom: 0; z-index: 0; }
+  .foot { position: relative; background: var(--char); color: #fdfdff; border-radius: 34px 34px 0 0; padding-top: 30px; overflow: hidden; margin-top: 40px; }
+  .info { display: grid; grid-template-columns: auto minmax(0, 1fr) minmax(0, 1fr); gap: 20px 60px; align-items: center; padding: 18px 0 30px; border-bottom: 1px solid rgb(255 255 255 / .1); }
+  .info__logo { font-weight: 700; font-size: 30px; letter-spacing: -0.05em; padding-right: 40px; }
+  .info p { font-weight: 500; }
+  .avail { display: flex; align-items: center; gap: 10px; }
+  .info__mail { background-color: transparent; border: 0; padding: 0; color: #b4b4bc; font-size: 16px; }
+  .dim { color: #8b8b94; }
+  .cta { display: grid; grid-template-columns: minmax(0, 1.5fr) minmax(0, 1fr); gap: 40px; align-items: end; padding: clamp(40px, 6vw, 90px) 0 clamp(30px, 4vw, 60px); }
+  .cta__h { font-size: clamp(48px, 7vw, 120px); letter-spacing: -0.06em; }
+  .cta__side { display: grid; gap: 14px; justify-items: start; }
+  .cta__p { font-size: 19px; color: #c6c6ce; }
+  .cols { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 32px; padding-top: 34px; border-top: 1px solid rgb(255 255 255 / .1); }
+  .cols h4 { color: #8b8b94; font-weight: 400; letter-spacing: .08em; text-transform: uppercase; margin-bottom: 16px; }
+  .cols ul { list-style: none; margin: 0; padding: 0; display: grid; gap: 10px; font-size: 18px; font-weight: 500; }
+
+  .mega {
+    display: flex; justify-content: center; align-items: baseline; gap: 0; user-select: none; cursor: default;
+    font-family: var(--sans); font-size: min(24vw, 32vh); line-height: .78; letter-spacing: -0.06em;
+    padding: clamp(30px, 4vw, 60px) 0 0.2em; margin-top: 10px; border-top: 1px solid rgb(255 255 255 / .1);
+  }
+  .mega span { display: inline-block; font-variation-settings: 'wght' var(--w); font-weight: var(--w); transition: font-variation-settings .5s var(--ease), font-weight .5s var(--ease), color .5s; }
+  .mega span.hot { color: var(--accent); }
+  .cta__h :global(.hl), .cta__h .hl { color: var(--pop); }
+  .base { display: flex; justify-content: space-between; align-items: center; gap: 16px; flex-wrap: wrap; padding: 26px 0 28px; margin-top: 30px; border-top: 1px solid rgb(255 255 255 / .1); color: #8b8b94; font-size: 14px; }
+  .totop { background: none; border: 0; color: #fdfdff; font-weight: 600; min-height: 44px; display: flex; gap: 6px; align-items: center; }
+  .totop:hover span { transform: translateY(-3px); }
+  .totop span { transition: transform .3s; }
+  @media (max-width: 860px) {
+    .info { grid-template-columns: minmax(0, 1fr); }
+    .cta { grid-template-columns: minmax(0, 1fr); }
+    .cols { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+  }
+</style>

@@ -1,0 +1,31 @@
+---
+import '../styles/global.css';
+import { person } from '../data/site';
+interface Props { title?: string; description?: string }
+const {
+  title = `${person.name} — ${person.role}`,
+  description = 'Faiq Ahmed designs brands, websites, campaigns and motion — from Figma to WordPress, from storyboard to final cut. Based in Germany.',
+} = Astro.props;
+---
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>{title}</title>
+    <meta name="claude:search" content="A personal portfolio website for a digital creative strategist and designer, in an editorial style with numbered case studies, services, a process timeline, résumé and FAQ. Visitors scroll smoothly through selected work and open case study panels. Warm off-white pages with a persimmon accent and a charcoal footer; similar to a freelance designer portfolio." />
+    <meta name="description" content={description} />
+    <meta name="theme-color" content="#e8532a" />
+    <meta property="og:title" content={title} />
+    <meta property="og:description" content={description} />
+    <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='16' fill='%23e8532a'/%3E%3Ctext x='32' y='44' font-family='Arial' font-weight='700' font-size='32' text-anchor='middle' fill='%23fff'%3EF%3C/text%3E%3C/svg%3E" />
+    <script is:inline>document.documentElement.classList.add('js')</script>
+  </head>
+  <body>
+    <a href="#main" class="sr skip">Skip to content</a>
+    <slot />
+    <script>
+      import '../scripts/motion.ts';
+    </script>
+  </body>
+</html>

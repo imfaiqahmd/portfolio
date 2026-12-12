@@ -1,25 +1,30 @@
 ---
-import { person } from '../data/site';
+import { content, ui, langOf } from '../data/i18n';
 import Arrow from './Arrow.astro';
+import LangSwitch from './LangSwitch.astro';
+const lang = langOf(Astro.currentLocale);
+const { person } = content(lang);
+const t = ui[lang];
 const links = [
-  { href: '#work', label: 'Work', count: 6 },
-  { href: '#about', label: 'About' },
-  { href: '#contact', label: 'Contact' },
+  { href: '#work', label: t.nav.work, count: 6 },
+  { href: '#about', label: t.nav.about },
+  { href: '#contact', label: t.nav.contact },
 ];
 ---
 <header class="nav" data-nav>
   <div class="bar">
     <a href="#top" class="logo">{person.logo}</a>
-    <nav aria-label="Main" class="links">
+    <nav aria-label={t.main} class="links">
       <ul>{links.map((l) => <li><a href={l.href}>{l.label}{l.count && <sup>{l.count}</sup>}</a></li>)}</ul>
     </nav>
-    <button class="pill accent sm cta" data-copy={person.email}><span data-copy-text>Copy email</span> <span class="disc"><Arrow /></span></button>
-    <button class="burger" aria-expanded="false" aria-controls="drawer" data-burger><span class="sr">Menu</span><i></i><i></i></button>
+    <button class="pill accent sm cta" data-copy={person.email}><span data-copy-text>{t.copyEmail}</span> <span class="disc"><Arrow /></span></button>
+    <LangSwitch tone="dark" />
+    <button class="burger" aria-expanded="false" aria-controls="drawer" data-burger><span class="sr">{t.menu}</span><i></i><i></i></button>
   </div>
   <div class="drawer" id="drawer" data-drawer hidden>
     <ul>{links.map((l, i) => <li><a href={l.href}><small class="mono">0{i + 1}</small>{l.label}</a></li>)}</ul>
     <div class="drawer__foot">
-      <a href="#contact" class="pill accent">Say hallo <span class="disc"><Arrow /></span></a>
+      <a href="#contact" class="pill accent">{t.sayHallo} <span class="disc"><Arrow /></span></a>
       <p class="mono">{person.email}</p>
     </div>
   </div>

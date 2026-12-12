@@ -1,11 +1,14 @@
 ---
-import { experience, education, recognition } from '../data/site';
+import { content, ui, langOf } from '../data/i18n';
+const lang = langOf(Astro.currentLocale);
+const { experience, education, recognition } = content(lang);
+const R = ui[lang].record;
 ---
 <section class="record" id="record">
   <div class="wrap">
     <div class="cv">
       <div class="cv__col">
-        <h3 class="cv__h">Experience</h3>
+        <h3 class="cv__h">{R.experience}</h3>
         <ol>
           {experience.map((e) => (
             <li><span class="mono">{e.year}</span><strong>{e.role}</strong><em>{e.what} · {e.where}</em></li>
@@ -13,7 +16,7 @@ import { experience, education, recognition } from '../data/site';
         </ol>
       </div>
       <div class="cv__col">
-        <h3 class="cv__h">Education</h3>
+        <h3 class="cv__h">{R.education}</h3>
         <ol>
           {education.map((e) => (
             <li><span class="mono">{e.year}</span><strong>{e.role}</strong><em>{e.what}</em></li>
@@ -23,11 +26,11 @@ import { experience, education, recognition } from '../data/site';
     </div>
 
     <div class="rec">
-      <h3>Some good days</h3>
+      <h3>{R.good}</h3>
       <div class="rec__row">
         {recognition.map((r) => (
           <figure>
-            <img src={r.img} alt="" loading="lazy" />
+            <img src={r.img} alt={r.title} loading="lazy" />
             <figcaption><strong>{r.title}</strong>{r.text}</figcaption>
           </figure>
         ))}

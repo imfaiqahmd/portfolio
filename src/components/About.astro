@@ -1,43 +1,46 @@
 ---
-import { person, software } from '../data/site';
+import { content, ui, langOf } from '../data/i18n';
 import Arrow from './Arrow.astro';
 import ToolIcon from './ToolIcon.astro';
-const facts = ['Master’s at FH Dortmund', 'Werkstudent @ EasternGraphics', 'English C1 · German A2', 'Guitar on weekends'];
-const groups = ['All', 'Design', 'Video', 'Web'];
+const lang = langOf(Astro.currentLocale);
+const { person, software } = content(lang);
+const L = ui[lang];
+const facts = L.about.facts;
+const groups = ['All', 'Design', 'Video', 'Web'] as const;
 ---
 <section class="about" id="about">
   <div class="wrap">
     <div class="hello">
-      <div class="orbit" data-orbit>
+      <div class="orbit" data-orbit data-l-all={L.about.groups.All} data-l-programs={L.about.programs} data-l-short={L.about.programsShort}>
         <span class="orbit__ring" aria-hidden="true"></span>
         <span class="orbit__ring in" aria-hidden="true"></span>
         <div class="orbit__core" aria-live="polite">
           <span class="core__icon" data-core-icon></span>
           <b data-core-name>{software.length}</b>
-          <span data-core-use>programs I use every week</span>
+          <span data-core-use>{L.about.programs}</span>
         </div>
         <div class="orbit__spin" data-spin>
           {software.map((t, i) => (
             <span class="sat" style={`--a:${(360 / software.length) * i}deg`}>
-              <button class="dk" data-dk data-g={t.g} data-name={t.n} data-use={t.use} data-group={t.g} aria-label={`${t.n}: ${t.use}`}><ToolIcon k={t.k} /></button>
+              <button class="dk" data-dk data-g={t.g} data-name={t.n} data-use={t.use} data-group={L.about.groups[t.g as keyof typeof L.about.groups]} aria-label={`${t.n}: ${t.use}`}><ToolIcon k={t.k} /></button>
             </span>
           ))}
         </div>
       </div>
       <div class="hello__text">
-        <p class="eyebrow" data-reveal>About</p>
-        <h2 class="h2" data-split>Hi, I’m <span class="hl">Faiq.</span></h2>
-        <p class="hello__p" data-reveal>Designer and video editor. Twelve years of making things — first in Karachi, now in Dortmund.</p>
+        <p class="eyebrow" data-reveal>{L.about.eyebrow}</p>
+        <h2 class="h2" data-split>{L.about.hi}<span class="hl">Faiq.</span></h2>
+        <p class="hello__p" data-reveal>{L.about.lede}</p>
         <ul class="facts" data-reveal>{facts.map((f) => <li>{f}</li>)}</ul>
         <div class="say" data-reveal>
-          <div class="switch" role="tablist" aria-label="Software">
-            {groups.map((g, i) => <button role="tab" aria-selected={i === 0 ? 'true' : 'false'} data-sw={g}>{g}</button>)}
+          <div class="switch" role="tablist" aria-label={L.about.software}>
+            {groups.map((g, i) => <button role="tab" aria-selected={i === 0 ? 'true' : 'false'} data-sw={g} data-label={L.about.groups[g]}>{L.about.groups[g]}</button>)}
           </div>
-          <p class="say__v" aria-live="polite" data-say>Pick a group, or hover an icon.</p>
+          <p class="say__v" aria-live="polite" data-say>{L.about.pick}</p>
         </div>
         <div class="hello__btns" data-reveal>
-          <a href={person.cv} download class="pill sm">Download CV <span class="disc"><Arrow dir="down" /></span></a>
-          <button class="pill sm light out" data-copy={person.email}><span data-copy-text>Copy email</span><span class="disc">@</span></button>
+          <a href={person.cv} download class="pill sm">{L.hero.cv} <span class="disc"><Arrow dir="down" /></span></a>
+          <button class="pill sm light out" data-copy={person.email}><span data-copy-text>{L.copyEmail}</span><span class="disc">@</span></button>
           <a href={person.socials[0].href} target="_blank" rel="noopener" class="pill sm light out">LinkedIn <span class="disc"><Arrow /></span></a>
         </div>
       </div>

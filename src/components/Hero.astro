@@ -1,19 +1,23 @@
 ---
-import { person } from '../data/site';
+import { content, ui, langOf } from '../data/i18n';
 import Arrow from './Arrow.astro';
+import LangSwitch from './LangSwitch.astro';
+const lang = langOf(Astro.currentLocale);
+const { person } = content(lang);
+const t = ui[lang];
 const nav = [
-  { href: '#work', label: 'Work' },
-  { href: '#about', label: 'About' },
-  { href: '#contact', label: 'Contact' },
+  { href: '#work', label: t.nav.work },
+  { href: '#about', label: t.nav.about },
+  { href: '#contact', label: t.nav.contact },
 ];
-const rowA = ['Web & UI/UX', 'Campaigns', 'Videography', 'Social media', 'Animation', 'Print design'];
+const rowA = t.hero.rowA;
 const rowB = ['Photoshop', 'Illustrator', 'Figma', 'Premiere', 'After Effects', 'Elementor'];
 ---
 <section class="hero" id="top">
   <div class="stage">
     <div class="left" data-stage>
-      <a href="#top" class="brand" aria-label="imfaiq, home">{person.logo}</a>
-      <span class="mark mono" aria-hidden="true">( portfolio 2014—26 )</span>
+      <a href="#top" class="brand" aria-label={t.hero.homeLabel}>{person.logo}</a>
+      <span class="mark mono" aria-hidden="true">{t.hero.portfolio}</span>
 
       <div class="words" aria-hidden="true">
         <div class="wrow a"><div class="wtrack">{[0, 1].map(() => <div class="wset">{rowA.map((w) => <span>{w}<i>✦</i></span>)}</div>)}</div></div>
@@ -26,12 +30,12 @@ const rowB = ['Photoshop', 'Illustrator', 'Figma', 'Premiere', 'After Effects', 
       <div class="foot" data-hero-fade>
         <p class="eyebrow light">{person.short}</p>
         <div class="ctas">
-          <a href="#work" class="pill light">See the work <span class="disc"><Arrow dir="down" /></span></a>
-          <a href="#about" class="ulink">About me</a>
+          <a href="#work" class="pill light">{t.hero.seeWork} <span class="disc"><Arrow dir="down" /></span></a>
+          <a href="#about" class="ulink">{t.hero.aboutMe}</a>
         </div>
         <div class="trust">
           <ul aria-hidden="true"><li></li><li></li><li></li><li></li></ul>
-          <p>Teamed up with<br />Meta &amp; TikTok</p>
+          <p>{t.hero.teamed}<br />Meta &amp; TikTok</p>
         </div>
       </div>
     </div>
@@ -39,18 +43,19 @@ const rowB = ['Photoshop', 'Illustrator', 'Figma', 'Premiere', 'After Effects', 
     <aside class="panel" data-panel>
       <nav aria-label="Hero">
         <ul>{nav.map((n) => <li><a href={n.href} class="uline">{n.label}</a></li>)}</ul>
+        <LangSwitch />
       </nav>
       <p class="intro" data-hero-fade>
-        Hi, I’m <span class="hl">Faiq</span>. I design, film and build things. <span class="hl">This is some of it.</span>
+        {t.hero.hi} <span class="hl">Faiq</span>{t.hero.intro}<span class="hl">{t.hero.some}</span>
       </p>
       <div class="cv" data-hero-fade>
-        <p class="mono label">Résumé</p>
+        <p class="mono label">{t.hero.resume}</p>
         <div class="cv__card">
           <strong>{person.name}</strong>
-          <span>Design · Video · Web — Dortmund</span>
-          <a href={person.cv} download class="pill cv__btn">Download CV <span class="disc"><Arrow dir="down" /></span></a>
+          <span>{t.hero.tag}</span>
+          <a href={person.cv} download class="pill cv__btn">{t.hero.cv} <span class="disc"><Arrow dir="down" /></span></a>
         </div>
-        <p class="mono avail"><span class="dot"></span> Now</p>
+        <p class="mono avail"><span class="dot"></span> {t.hero.now}</p>
         <p class="sub">{person.now}</p>
       </div>
     </aside>
@@ -104,7 +109,8 @@ const rowB = ['Photoshop', 'Illustrator', 'Figma', 'Premiere', 'After Effects', 
     background: var(--card); color: var(--ink); border-radius: 22px; padding: 28px 28px 24px; min-height: 0; overflow: auto;
     display: flex; flex-direction: column; justify-content: space-between; gap: 24px;
   }
-  .panel nav ul { list-style: none; margin: 0; padding: 0; display: flex; justify-content: flex-end; gap: 24px; font-weight: 500; }
+  .panel nav { display: flex; justify-content: flex-end; align-items: center; gap: 22px; }
+  .panel nav ul { list-style: none; margin: 0; padding: 0; display: flex; justify-content: flex-end; gap: clamp(12px, 1.4vw, 24px); font-weight: 500; white-space: nowrap; }
   .intro { font-size: clamp(26px, 2.2vw, 38px); line-height: 1.06; letter-spacing: -0.045em; font-weight: 600; }
   .intro .hl { color: var(--accent-deep); }
   .cv { display: grid; gap: 12px; }

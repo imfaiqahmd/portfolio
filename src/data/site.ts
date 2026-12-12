@@ -84,9 +84,9 @@ export const campaigns = {
   intro: 'Campaigns built to move numbers: paid social and search, YouTube ads, email and the films and posts that run in them — measured against conversions and return on ad spend.',
   tools: ['Meta Ads', 'Google Ads', 'YouTube Ads', 'Mailchimp', 'TikTok'],
   items: [
-    { slug: 'digital-hifazat', name: 'Digital Hifazat', with: 'with TikTok', what: 'Online-safety campaign for schools across Pakistan', img: '/work/dh-events.webp', stats: [['9,600', 'trained in workshops'], ['3M+', 'reached by the films']] },
-    { slug: 'safe-connections', name: 'Safe Connections', with: 'with Meta', what: 'Youth safety reels for Pakistani teens', img: '/work/sc-videos.webp', stats: [['23.8M', 'views'], ['99,729', 'engagements']] },
-    { slug: 'ramadan-giving', name: 'Online donations', with: 'Ramadan', what: 'Conversion campaign for the U.S. diaspora, five years running', img: '/work/od-cover.webp', stats: [['1,200%', 'return on ad spend'], ['+30%', 'donations a year']] },
+    { slug: 'digital-hifazat', name: 'Digital Hifazat', with: 'with TikTok', what: 'Online-safety campaign for schools across Pakistan', img: '/work/dh-events.webp', stats: [['9.6K', 'students trained'], ['3M+', 'people reached']] },
+    { slug: 'safe-connections', name: 'Safe Connections', with: 'with Meta', what: 'Youth safety reels for Pakistani teens', img: '/work/sc-videos.webp', stats: [['23.8M', 'views'], ['99.7K', 'engagements']] },
+    { slug: 'ramadan-giving', name: 'Online donations', with: 'Ramadan', what: 'Conversion campaign for the U.S. diaspora', img: '/work/od-cover.webp', stats: [['+30%', 'donations a year'], ['5', 'Ramadans running']] },
     { slug: 'wajah', name: 'Music video', with: 'YouTube ads', what: 'Paid promotion for Shehzad Roy’s “Wajah”', img: '/work/items/wajah-1.webp', stats: [['~10M', 'views'], ['25K+', 'likes']] },
   ],
 };

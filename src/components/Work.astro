@@ -1,23 +1,27 @@
 ---
-import { social, print, videos, reels, videoIntro, uiux, campaigns, animation } from '../data/site';
+import { content, ui, langOf } from '../data/i18n';
 import Arrow from './Arrow.astro';
+const lang = langOf(Astro.currentLocale);
+const { social, print, videos, reels, videoIntro, uiux, campaigns, animation } = content(lang);
+const W = ui[lang].work;
 const chapters = [
-  { id: 'uiux', n: '01', t: 'Web & UI/UX' },
-  { id: 'campaigns', n: '02', t: 'Campaigns' },
-  { id: 'video', n: '03', t: 'Video' },
-  { id: 'social', n: '04', t: 'Social media' },
-  { id: 'animation', n: '05', t: 'Animation' },
-  { id: 'print', n: '06', t: 'Print' },
+  { id: 'uiux', n: '01', t: W.chap.uiux },
+  { id: 'campaigns', n: '02', t: W.chap.campaigns },
+  { id: 'video', n: '03', t: W.chap.video },
+  { id: 'social', n: '04', t: W.chap.social },
+  { id: 'animation', n: '05', t: W.chap.animation },
+  { id: 'print', n: '06', t: W.chap.print },
 ];
-const vkinds = ['All', 'Awareness', 'Podcast', 'Music video', 'Food', 'Corporate', 'Reels'];
+const vkinds = ['All', 'Awareness', 'Podcast', 'Music video', 'Food', 'Corporate', 'Reels'] as const;
 const kindOf = (k: string) => k.split(' · ')[0];
+const kindLabel = (k: string) => { const [a, ...r] = k.split(' · '); return [(W.vkinds as Record<string, string>)[a] ?? a, ...r].join(' · '); };
 ---
 <section class="work" id="work">
   <div class="wrap">
     <header class="work__head">
-      <h2 class="h2" data-split>The <span class="hl">work</span>, by discipline.</h2>
+      <h2 class="h2" data-split>{W.the}<span class="hl">{W.work}</span>{W.by}</h2>
     </header>
-    <nav class="chap" aria-label="Disciplines" data-chap>
+    <nav class="chap" aria-label={W.disciplines} data-chap>
       {chapters.map((c) => <a href={`#${c.id}`} data-chap-link={c.id}><span class="mono">{c.n}</span>{c.t}</a>)}
     </nav>
 
@@ -25,8 +29,8 @@ const kindOf = (k: string) => k.split(' · ')[0];
     <section class="disc" id="uiux" data-disc>
       <header class="dh">
         <span class="mono dh__n">01</span>
-        <h3>Web &amp; UI/UX design</h3>
-        <p>Web apps and websites, from wireframes in Figma to the live build.</p>
+        <h3>{W.uiux}</h3>
+        <p>{W.uiuxIntro}</p>
         <ul class="chips"><li>Figma</li><li>WordPress</li><li>Elementor</li><li>HTML · CSS · JS</li></ul>
       </header>
       <div class="ux">
@@ -34,7 +38,7 @@ const kindOf = (k: string) => k.split(' · ')[0];
           <button class:list={['uxc', u.big && 'big']} data-open-case={u.slug} aria-haspopup="dialog">
             <span class="uxc__media" style={`background:${u.bg}`}><img src={u.img} alt="" loading="lazy" /></span>
             <span class="uxc__txt">
-              <span><b>{u.title}</b><em>{u.what}</em></span>
+              <span class="uxc__tt"><b>{u.title}</b><em>{u.what}</em></span>
               <span class="mono">{u.year}</span>
             </span>
           </button>
@@ -46,7 +50,7 @@ const kindOf = (k: string) => k.split(' · ')[0];
     <section class="disc" id="campaigns" data-disc>
       <header class="dh">
         <span class="mono dh__n">02</span>
-        <h3>Digital campaigns</h3>
+        <h3>{W.campaigns}</h3>
         <p>{campaigns.intro}</p>
         <ul class="chips">{campaigns.tools.map((t) => <li>{t}</li>)}</ul>
       </header>
@@ -70,19 +74,19 @@ const kindOf = (k: string) => k.split(' · ')[0];
     <section class="disc" id="video" data-disc>
       <header class="dh">
         <span class="mono dh__n">03</span>
-        <h3>Videography</h3>
+        <h3>{W.video}</h3>
         <p>{videoIntro}</p>
         <ul class="chips"><li>Premiere Pro</li><li>After Effects</li><li>Final Cut Pro</li><li>Cubase</li></ul>
       </header>
-      <div class="vf" role="tablist" aria-label="Filter videos" data-vf>
-        {vkinds.map((k, i) => <button role="tab" aria-selected={i === 0 ? 'true' : 'false'} data-vk={k}>{k}</button>)}
+      <div class="vf" role="tablist" aria-label={W.filter} data-vf>
+        {vkinds.map((k, i) => <button role="tab" aria-selected={i === 0 ? 'true' : 'false'} data-vk={k}>{W.vkinds[k]}</button>)}
       </div>
       <ul class="vg" data-vg>
         {videos.map((v) => (
           <li data-kind={kindOf(v.kind)}>
             <a href={v.href} target="_blank" rel="noopener">
               <span class="vg__th"><img src={v.img} alt="" loading="lazy" /><i class="play" aria-hidden="true"></i></span>
-              <b>{v.title}</b><span class="mono">{v.kind}</span><em>{v.role}</em>
+              <b>{v.title}</b><span class="mono">{kindLabel(v.kind)}</span><em>{v.role}</em>
             </a>
           </li>
         ))}
@@ -90,7 +94,7 @@ const kindOf = (k: string) => k.split(' · ')[0];
           <li class="reel" data-kind={r.kind}>
             <a href={r.href} target="_blank" rel="noopener">
               <span class="reel__ph"><img src={r.img} alt="" loading="lazy" /></span>
-              <b>{r.title}</b><span class="mono">Reel · with Meta</span>
+              <b>{r.title}</b><span class="mono">{W.reelWith}</span>
             </a>
           </li>
         ))}
@@ -101,7 +105,7 @@ const kindOf = (k: string) => k.split(' · ')[0];
     <section class="disc" id="social" data-disc>
       <header class="dh">
         <span class="mono dh__n">04</span>
-        <h3>Social media design</h3>
+        <h3>{W.social}</h3>
         <p>{social.intro}</p>
         <ul class="chips">{social.tools.map((t) => <li>{t}</li>)}</ul>
       </header>
@@ -118,7 +122,7 @@ const kindOf = (k: string) => k.split(' · ')[0];
     <section class="disc" id="animation" data-disc>
       <header class="dh">
         <span class="mono dh__n">05</span>
-        <h3>Animation</h3>
+        <h3>{W.animation}</h3>
         <p>{animation.intro}</p>
         <ul class="chips"><li>After Effects</li><li>Illustrator</li><li>Cubase</li></ul>
       </header>
@@ -127,12 +131,12 @@ const kindOf = (k: string) => k.split(' · ')[0];
           {animation.films.map((v) => (
             <li><a href={v.href} target="_blank" rel="noopener">
               <span class="vg__th"><img src={v.img} alt="" loading="lazy" /><i class="play" aria-hidden="true"></i></span>
-              <b>{v.title}</b><span class="mono">{v.kind}</span><em>{v.role}</em>
+              <b>{v.title}</b><span class="mono">{kindLabel(v.kind)}</span><em>{v.role}</em>
             </a></li>
           ))}
         </ul>
         <div class="an__tt">
-          <p class="mono an__k">Digital Hifazat · four shorts for TikTok</p>
+          <p class="mono an__k">{W.tiktokTitle}</p>
           <ul>
             {animation.tiktok.map((r) => (
               <li><a href={r.href} target="_blank" rel="noopener"><img src={r.img} alt={r.title} loading="lazy" /><b>{r.title}</b></a></li>
@@ -146,19 +150,19 @@ const kindOf = (k: string) => k.split(' · ')[0];
     <section class="disc" id="print" data-disc>
       <header class="dh">
         <span class="mono dh__n">06</span>
-        <h3>Print design</h3>
+        <h3>{W.print}</h3>
         <p>{print.intro}</p>
         <ul class="chips">{print.tools.map((t) => <li>{t}</li>)}</ul>
       </header>
       <div class="pr">
-        <div class="pr__track" data-pr tabindex="0" aria-label="Print work, scroll sideways">
+        <div class="pr__track" data-pr tabindex="0" aria-label={W.printScroll}>
           {print.items.map((it) => (
             <figure><img src={it.src} alt={`${it.t}, ${it.c}`} loading="lazy" /><figcaption><b>{it.t}</b><span class="mono">{it.c}</span></figcaption></figure>
           ))}
         </div>
         <div class="pr__btns">
-          <button class="rb" data-pr-prev aria-label="Previous"><Arrow dir="up" /></button>
-          <button class="rb" data-pr-next aria-label="Next"><Arrow /></button>
+          <button class="rb" data-pr-prev aria-label={W.prev}><Arrow dir="up" /></button>
+          <button class="rb" data-pr-next aria-label={W.next}><Arrow /></button>
         </div>
       </div>
     </section>
@@ -223,14 +227,14 @@ const kindOf = (k: string) => k.split(' · ')[0];
   .cpc:hover { border-color: var(--ink); transform: translateY(-4px); }
   .cpc__img { display: grid; place-items: center; aspect-ratio: 16 / 8; background: #111; overflow: hidden; }
   .cpc__img img { width: 100%; height: 100%; object-fit: contain; }
-  .cpc__body { display: grid; gap: 4px; padding: 20px 22px 22px; }
+  .cpc__body { display: flex; flex-direction: column; gap: 4px; padding: 20px 22px 22px; }
   .cpc__with { color: var(--accent); font-size: 11px; text-transform: uppercase; letter-spacing: .08em; }
   .cpc__body b { font-size: clamp(22px, 2vw, 30px); letter-spacing: -0.04em; }
-  .cpc__body em { font-style: normal; color: var(--muted); font-size: 15px; }
-  .cpc__stats { display: flex; gap: 28px; margin-top: 12px; }
-  .cpc__stats strong { display: block; font-size: 28px; letter-spacing: -0.05em; line-height: 1; }
-  .cpc__stats small { font-size: 12px; color: var(--muted); }
-  .cpc__go { position: absolute; right: 18px; bottom: 18px; width: 40px; height: 40px; border-radius: 50%; display: grid; place-items: center; background: var(--paper-2); transition: background .3s, color .3s; }
+  .cpc__body em { font-style: normal; color: var(--muted); font-size: 15px; margin-bottom: 14px; }
+  .cpc__stats { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 14px; margin-top: auto; padding-top: 14px; border-top: 1px solid var(--line); align-items: end; }
+  .cpc__stats strong { display: block; font-size: clamp(20px, 1.9vw, 28px); letter-spacing: -0.05em; line-height: 1; margin-bottom: 4px; white-space: nowrap; }
+  .cpc__stats small { display: block; font-size: 12px; line-height: 1.25; min-height: 2.5em; color: var(--muted); }
+  .cpc__go { position: absolute; right: 14px; top: 14px; width: 40px; height: 40px; border-radius: 50%; display: grid; place-items: center; background: rgb(253 253 255 / .92); box-shadow: 0 6px 16px -8px rgb(0 0 0 / .4); transition: background .3s, color .3s; }
   .cpc__go :global(svg) { width: 16px; height: 16px; }
   .cpc:hover .cpc__go { background: var(--accent); color: #fff; }
 
@@ -291,7 +295,10 @@ const kindOf = (k: string) => k.split(' · ')[0];
   .uxc.big .uxc__media { aspect-ratio: 16 / 9; padding: 0; }
   .uxc__media img { display: block; width: 100%; height: 100%; object-fit: contain; border-radius: 10px; transition: transform .7s var(--ease); }
   .uxc:hover .uxc__media img { transform: scale(1.025); }
-  .uxc__txt { display: flex; justify-content: space-between; align-items: baseline; gap: 12px; padding: 0 4px; }
+  .uxc__txt { display: flex; justify-content: space-between; align-items: flex-start; gap: 12px; padding: 0 4px; }
+  .uxc__tt { display: grid; gap: 3px; min-width: 0; }
+  .uxc__tt em { font-size: 14px; line-height: 1.35; }
+  .uxc__txt .mono { padding-top: 6px; flex: none; }
   .uxc__txt b { font-size: clamp(20px, 1.8vw, 26px); letter-spacing: -0.03em; margin-right: 10px; }
   .uxc__txt em { font-style: normal; color: var(--muted); }
   .uxc__txt .mono { color: var(--muted); }

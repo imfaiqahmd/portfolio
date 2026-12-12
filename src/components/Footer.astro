@@ -1,5 +1,8 @@
 ---
-import { person } from '../data/site';
+import { content, ui, langOf } from '../data/i18n';
+const lang = langOf(Astro.currentLocale);
+const { person } = content(lang);
+const F = ui[lang].foot;
 import Arrow from './Arrow.astro';
 const base = [900, 900, 200, 900, 200, 900]; // resting weights for i-m-f-a-i-q
 ---
@@ -12,10 +15,10 @@ const base = [900, 900, 200, 900, 200, 900]; // resting weights for i-m-f-a-i-q
     </div>
 
     <div class="cta">
-      <h2 class="cta__h" data-split>Thanks for <span class="hl">scrolling.</span></h2>
+      <h2 class="cta__h" data-split>{F.thanks}<span class="hl">{F.scrolling}</span></h2>
       <div class="cta__side">
-        <p class="cta__p">If something here clicked, say hallo.</p>
-        <button class="pill accent" data-copy={person.email}><span data-copy-text>Copy my email</span><span class="disc"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="9" y="9" width="12" height="12" rx="2"/><path d="M5 15V5a2 2 0 0 1 2-2h10"/></svg></span></button>
+        <p class="cta__p">{F.clicked}</p>
+        <button class="pill accent" data-copy={person.email}><span data-copy-text>{F.copy}</span><span class="disc"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="9" y="9" width="12" height="12" rx="2"/><path d="M5 15V5a2 2 0 0 1 2-2h10"/></svg></span></button>
         <p class="mono dim">{person.email}</p>
       </div>
     </div>
@@ -28,7 +31,7 @@ const base = [900, 900, 200, 900, 200, 900]; // resting weights for i-m-f-a-i-q
 
   <div class="wrap base">
     <span>© 2026 {person.name}</span>
-    <button class="totop" data-totop>Back to top <span>↑</span></button>
+    <button class="totop" data-totop>{F.top} <span>↑</span></button>
   </div>
 </footer>
 

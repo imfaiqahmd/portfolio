@@ -7,6 +7,14 @@ gsap.registerPlugin(ScrollTrigger);
 const $ = <T extends Element = HTMLElement>(s: string, r: ParentNode = document) => r.querySelector<T>(s);
 const $$ = <T extends Element = HTMLElement>(s: string, r: ParentNode = document) => [...r.querySelectorAll<T>(s)];
 const reduced = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+const DE = document.documentElement.lang === 'de';
+const T = DE
+  ? { copied: 'Kopiert ✓', hi: 'Hi', about: 'Über mich', exp: 'Berufserfahrung', good: 'Gute Tage', contact: 'Kontakt', work: 'Arbeiten', jump: 'Springen zu', jumpLabel: 'Zu einem Abschnitt springen', prev: 'Vorheriger Abschnitt', next: 'Nächster Abschnitt', close: 'Schließen', pages: 'Seiten',
+      nouns: { social: 'Posts', print: 'Arbeiten', uiux: 'Projekte', campaigns: 'Kampagnen', video: 'Videos', animation: 'Filme' } as Record<string, string>, items: 'Arbeiten',
+      viewer: 'Bildansicht', prevImg: 'Vorheriges Bild', nextImg: 'Nächstes Bild', openImg: 'Bild öffnen' }
+  : { copied: 'Copied ✓', hi: 'Hi', about: 'About', exp: 'Experience', good: 'Good days', contact: 'Contact', work: 'Work', jump: 'Jump to', jumpLabel: 'Jump to a section', prev: 'Previous section', next: 'Next section', close: 'Close', pages: 'Pages',
+      nouns: { social: 'posts', print: 'pieces', uiux: 'projects', campaigns: 'campaigns', video: 'videos', animation: 'films' } as Record<string, string>, items: 'items',
+      viewer: 'Image viewer', prevImg: 'Previous image', nextImg: 'Next image', openImg: 'Open image' };
 
 /* ── Smooth scroll ─────────────────────────────────────────── */
 // desktop with a mouse/trackpad: Tabahi-style page deck instead of free scrolling
@@ -283,7 +291,7 @@ $$<HTMLButtonElement>('[data-copy]').forEach((b) =>
   b.addEventListener('click', async () => {
     const txt = $('[data-copy-text]', b);
     const before = txt?.textContent;
-    try { await navigator.clipboard.writeText(b.dataset.copy!); if (txt) txt.textContent = 'Copied ✓'; }
+    try { await navigator.clipboard.writeText(b.dataset.copy!); if (txt) txt.textContent = T.copied; }
     catch { if (txt) txt.textContent = b.dataset.copy!; }
     setTimeout(() => txt && before && (txt.textContent = before), 1800);
   }),
@@ -383,9 +391,10 @@ function dock() {
     items.forEach((b) => { b.classList.toggle('dim', g !== 'All' && b.dataset.g !== g); b.classList.remove('on'); });
     const names = items.filter((b) => g === 'All' || b.dataset.g === g).map((b) => b.dataset.name);
     say.textContent = '';
-    const n = document.createElement('b'); n.textContent = g === 'All' ? `${names.length} programs` : g;
+    const lbl = t.dataset.label || g;
+    const n = document.createElement('b'); n.textContent = g === 'All' ? `${names.length} ${orbit.dataset.lShort ?? 'programs'}` : lbl;
     say.append(n, document.createTextNode(` — ${names.join(', ')}`));
-    cIcon.classList.remove('on'); cName.textContent = g === 'All' ? String(names.length) : g; cUse.textContent = g === 'All' ? 'programs I use every week' : names.join(' · ');
+    cIcon.classList.remove('on'); cName.textContent = g === 'All' ? String(names.length) : lbl; cUse.textContent = g === 'All' ? (orbit.dataset.lPrograms ?? 'programs I use every week') : names.join(' · ');
   }));
   items.forEach((b) => {
     b.addEventListener('pointerenter', () => { tell(b); orbit.classList.add('paused'); });
@@ -429,7 +438,7 @@ function deck() {
   const root = document.documentElement;
   const pages = [$('.hero'), $('.about'), ...$$('[data-disc]'), $('.record .cv'), $('.record .rec')].filter(Boolean) as HTMLElement[];
   const marks = pages.map((p) => { const m = document.createElement('i'); m.className = 'pg-mark'; m.setAttribute('aria-hidden', 'true'); p.before(m); return m; });
-  const names = ['Hi', 'About', ...$$('[data-disc]').map((d) => $('h3', d)?.textContent?.trim() || 'Work'), 'Experience', 'Good days', 'Contact'];
+  const names = [T.hi, T.about, ...$$('[data-disc]').map((d) => $('h3', d)?.textContent?.trim() || T.work), T.exp, T.good, T.contact];
   let stops: { y: number; page: number }[] = [];
   const top = (el: Element) => el.getBoundingClientRect().top + window.scrollY;
 
@@ -613,8 +622,8 @@ let accOpen: ((el: HTMLElement, scroll?: boolean) => void) | null = null;
 function accordions() {
   if (DECK || window.innerWidth > 900) return;
   const counts: Record<string, [string, string]> = {
-    social: ['.soc__posts figure', 'posts'], print: ['.pr__track figure', 'pieces'], uiux: ['.uxc', 'projects'],
-    campaigns: ['.cpc', 'campaigns'], video: ['.vg li', 'videos'], animation: ['.an__films li, .an__tt li', 'films'],
+    social: ['.soc__posts figure', T.nouns.social], print: ['.pr__track figure', T.nouns.print], uiux: ['.uxc', T.nouns.uiux],
+    campaigns: ['.cpc', T.nouns.campaigns], video: ['.vg li', T.nouns.video], animation: ['.an__films li, .an__tt li', T.nouns.animation],
   };
   const discs = $$<HTMLElement>('[data-disc]');
   const plus = '<svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"><path d="M12 5v14M5 12h14"/></svg>';
@@ -622,7 +631,7 @@ function accordions() {
     const dh = $('.dh', d)!;
     const n = $('.dh__n', dh)?.textContent?.trim() ?? '';
     const title = $('h3', dh)?.textContent?.trim() ?? '';
-    const [sel, noun] = counts[d.id] ?? ['img', 'items'];
+    const [sel, noun] = counts[d.id] ?? ['img', T.items];
     const count = $$(sel, d).length;
     const thumbs = [...new Set($$<HTMLImageElement>('img', d).map((i) => i.getAttribute('src')).filter(Boolean))].slice(0, 4);
     const body = document.createElement('div');
@@ -653,6 +662,68 @@ function accordions() {
   accOpen = (el, scroll = true) => toggle(el, true, scroll);
 }
 
+/* ── Lightbox: click any work image to see it big ── */
+function lightbox() {
+  const GROUPS = ['.soc__posts', '.pr__track', '.rec', '.cs__gallery', '.an__films'];
+  const imgs = () => $$<HTMLImageElement>(GROUPS.map((g) => `${g} img`).join(',')).filter((i) => !i.closest('a, button'));
+  const box = document.createElement('div');
+  box.className = 'lb'; box.setAttribute('role', 'dialog'); box.setAttribute('aria-modal', 'true'); box.setAttribute('aria-label', T.viewer); box.hidden = true;
+  const ic = (d: string) => `<svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="${d}"/></svg>`;
+  box.innerHTML = `<div class="lb__stage"><img alt="" /></div>
+    <button type="button" class="lb__btn lb__x" aria-label="${T.close}">${ic('M6 6l12 12M18 6L6 18')}</button>
+    <button type="button" class="lb__btn lb__p" aria-label="${T.prevImg}">${ic('M15 18l-6-6 6-6')}</button>
+    <button type="button" class="lb__btn lb__n" aria-label="${T.nextImg}">${ic('M9 18l6-6-6-6')}</button>
+    <span class="lb__c mono"></span>`;
+  document.body.appendChild(box);
+  const big = $<HTMLImageElement>('.lb__stage img', box)!, count = $('.lb__c', box)!;
+  let set: HTMLImageElement[] = [], i = 0, last: HTMLElement | null = null, prevOv = '';
+  const show = (k: number, dir = 0) => {
+    i = (k + set.length) % set.length;
+    big.src = set[i].currentSrc || set[i].src; big.alt = set[i].alt;
+    count.textContent = `${i + 1} / ${set.length}`;
+    if (!reduced) gsap.fromTo(big, { opacity: 0, x: dir * 40, scale: dir ? 1 : 0.94 }, { opacity: 1, x: 0, scale: 1, duration: 0.5, ease: 'expo.out' });
+  };
+  const open = (img: HTMLImageElement) => {
+    const group = GROUPS.find((g) => img.closest(g));
+    set = group ? imgs().filter((x) => x.closest(group) === img.closest(group)) : [img];
+    last = document.activeElement as HTMLElement;
+    prevOv = document.documentElement.style.overflow;
+    box.hidden = false; document.documentElement.style.overflow = 'hidden'; lenis?.stop();
+    box.classList.toggle('single', set.length < 2);
+    if (!reduced) gsap.fromTo(box, { opacity: 0 }, { opacity: 1, duration: 0.3 });
+    show(set.indexOf(img));
+    $<HTMLButtonElement>('.lb__x', box)!.focus();
+  };
+  const close = () => {
+    if (box.hidden) return;
+    const done = () => { box.hidden = true; document.documentElement.style.overflow = prevOv; if (prevOv !== 'hidden') lenis?.start(); last?.focus?.({ preventScroll: true }); };
+    reduced ? done() : gsap.to(box, { opacity: 0, duration: 0.25, onComplete: done });
+  };
+  document.addEventListener('click', (e) => {
+    const t = e.target as Element;
+    const img = t.closest?.('img') as HTMLImageElement | null;
+    if (img && !box.contains(img) && imgs().includes(img)) { e.preventDefault(); open(img); }
+  });
+  imgs().forEach((im) => { im.tabIndex = 0; im.setAttribute('role', 'button'); im.setAttribute('aria-label', im.alt || T.openImg); });
+  document.addEventListener('keydown', (e) => {
+    const t = e.target as HTMLElement;
+    if (box.hidden && (e.key === 'Enter' || e.key === ' ') && t.matches?.('img[role="button"]')) { e.preventDefault(); open(t as HTMLImageElement); return; }
+    if (box.hidden) return;
+    e.stopPropagation();
+    if (e.key === 'Escape') close();
+    else if (e.key === 'ArrowRight') show(i + 1, 1);
+    else if (e.key === 'ArrowLeft') show(i - 1, -1);
+    else if (e.key === 'Tab') { const f = $$<HTMLButtonElement>('.lb__btn', box).filter((b) => b.offsetParent); const a = f.indexOf(document.activeElement as HTMLButtonElement); e.preventDefault(); f[(a + (e.shiftKey ? -1 : 1) + f.length) % f.length].focus(); }
+  }, true);
+  box.addEventListener('click', (e) => { if (e.target === box || (e.target as Element).classList.contains('lb__stage')) close(); });
+  $('.lb__x', box)!.addEventListener('click', close);
+  $('.lb__p', box)!.addEventListener('click', () => show(i - 1, -1));
+  $('.lb__n', box)!.addEventListener('click', () => show(i + 1, 1));
+  let sx = 0; // swipe on phones
+  box.addEventListener('touchstart', (e) => (sx = e.touches[0].clientX), { passive: true });
+  box.addEventListener('touchend', (e) => { const dx = e.changedTouches[0].clientX - sx; if (Math.abs(dx) > 50 && set.length > 1) show(i + (dx < 0 ? 1 : -1), dx < 0 ? 1 : -1); });
+}
+
 /* ── Quick-jump dock: a small bar that opens a sheet of every section ── */
 const tileN = (el: HTMLElement) => el.matches('[data-disc]') ? ($('.dh__n', el)?.textContent?.trim() || '·')
   : el.matches('.about') ? 'Hi' : el.matches('footer') ? '@' : el.matches('.rec') ? '★' : 'CV';
@@ -667,17 +738,17 @@ function jumpdock(o: { tiles: JTile[]; onJump: (k: number) => void; onStep: (d: 
     return `<button type="button" class="jd__tile${src ? ' has-img' : ''}" data-jt="${k}"${src ? ` style="--img:url('${src}')"` : ''}><span class="mono">${t.n}</span><b>${t.name}</b></button>`;
   };
   root.innerHTML = `
-    <div class="jd__sheet" id="jd-sheet" role="dialog" aria-label="Jump to a section" hidden>
-      <div class="jd__head"><span class="mono">Jump to</span><button type="button" class="jd__x" aria-label="Close">${arrow('M6 6l12 12M18 6L6 18')}</button></div>
+    <div class="jd__sheet" id="jd-sheet" role="dialog" aria-label="${T.jumpLabel}" hidden>
+      <div class="jd__head"><span class="mono">${T.jump}</span><button type="button" class="jd__x" aria-label="${T.close}">${arrow('M6 6l12 12M18 6L6 18')}</button></div>
       <div class="jd__grid">${o.tiles.map(tile).join('')}</div>
     </div>
     <div class="jd__bar">
-      <button type="button" class="jd__step" data-js="-1" aria-label="Previous section">${arrow('M15 18l-6-6 6-6')}</button>
+      <button type="button" class="jd__step" data-js="-1" aria-label="${T.prev}">${arrow('M15 18l-6-6 6-6')}</button>
       <button type="button" class="jd__lbl" aria-expanded="false" aria-controls="jd-sheet">
         <span class="jd__ring"><svg viewBox="0 0 36 36" aria-hidden="true"><circle cx="18" cy="18" r="15.5"/><circle class="jd__prog" cx="18" cy="18" r="15.5" pathLength="100"/></svg><b class="mono"></b></span>
         <span class="jd__name"></span>
       </button>
-      <button type="button" class="jd__step" data-js="1" aria-label="Next section">${arrow('M9 18l6-6-6-6')}</button>
+      <button type="button" class="jd__step" data-js="1" aria-label="${T.next}">${arrow('M9 18l6-6-6-6')}</button>
     </div>`;
   document.body.appendChild(root);
   const sheet = $('.jd__sheet', root)!, lbl = $<HTMLButtonElement>('.jd__lbl', root)!;
@@ -721,7 +792,7 @@ function mobileDock() {
   if (DECK) return;
   const discs = $$('[data-disc]');
   const els = [$('.about'), ...discs, $('.record'), $('footer')].filter(Boolean) as HTMLElement[];
-  const names = ['About', ...discs.map((d) => $('h3', d)?.textContent?.trim() || 'Work'), 'Experience', 'Contact'];
+  const names = [T.about, ...discs.map((d) => $('h3', d)?.textContent?.trim() || T.work), T.exp, T.contact];
   const tiles = els.map((el, k) => ({ el, name: names[k], n: tileN(el) }));
   const top = (el: Element) => el.getBoundingClientRect().top + window.scrollY;
   let cur = 0;
@@ -749,7 +820,7 @@ function mobileDock() {
 
 /* ── Boot ──────────────────────────────────────────────────── */
 const boot = () => {
-  if (reduced) { document.documentElement.classList.add("no-scrub"); dock(); footReveal(); work(); accordions(); mobileDock(); return; }
+  if (reduced) { document.documentElement.classList.add("no-scrub"); dock(); footReveal(); work(); accordions(); mobileDock(); lightbox(); return; }
   intro();
   heroDepth();
   scrollMotion();
@@ -759,6 +830,7 @@ const boot = () => {
   work();
   reveals();
   glow();
+  lightbox();
   deck();
   accordions();
   mobileDock();

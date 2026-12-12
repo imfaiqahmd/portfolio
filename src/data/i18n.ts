@@ -17,7 +17,7 @@ export const ui = {
       rowA: ['Web & UI/UX', 'Campaigns', 'Videography', 'Social media', 'Animation', 'Print design'],
       portfolio: '( portfolio 2014—26 )', tag: 'Design · Video · Web — Dortmund',
       seeWork: 'See the work', aboutMe: 'About me', teamed: 'Teamed up with', hi: 'Hi, I’m', intro: '. I design, film and build things. ',
-      some: 'This is some of it.', resume: 'Résumé', cv: 'Download CV', now: 'Now', homeLabel: 'imfaiq, home',
+      h1: 'designer and video editor', some: 'This is some of it.', resume: 'Résumé', cv: 'Download CV', now: 'Now', homeLabel: 'imfaiq, home',
     },
     about: {
       eyebrow: 'About', hi: 'Hi, I’m ', lede: 'Designer and video editor. Twelve years of making things — first in Karachi, now in Dortmund.',
@@ -48,7 +48,7 @@ export const ui = {
       rowA: ['Web & UI/UX', 'Kampagnen', 'Video', 'Social Media', 'Animation', 'Printdesign'],
       portfolio: '( Portfolio 2014—26 )', tag: 'Design · Video · Web — Dortmund',
       seeWork: 'Zu den Arbeiten', aboutMe: 'Über mich', teamed: 'Zusammengearbeitet mit', hi: 'Hi, ich bin', intro: '. Ich gestalte, filme und baue Dinge. ',
-      some: 'Hier ist ein Teil davon.', resume: 'Lebenslauf', cv: 'Lebenslauf laden', now: 'Aktuell', homeLabel: 'imfaiq, Startseite',
+      h1: 'Designer und Videoeditor', some: 'Hier ist ein Teil davon.', resume: 'Lebenslauf', cv: 'Lebenslauf laden', now: 'Aktuell', homeLabel: 'imfaiq, Startseite',
     },
     about: {
       eyebrow: 'Über mich', hi: 'Hi, ich bin ', lede: 'Designer und Videoeditor. Zwölf Jahre lang Dinge gemacht – erst in Karatschi, jetzt in Dortmund.',

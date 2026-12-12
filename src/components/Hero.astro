@@ -23,7 +23,7 @@ const rowB = ['Photoshop', 'Illustrator', 'Figma', 'Premiere', 'After Effects', 
         <div class="wrow a"><div class="wtrack">{[0, 1].map(() => <div class="wset">{rowA.map((w) => <span>{w}<i>✦</i></span>)}</div>)}</div></div>
         <div class="wrow b"><div class="wtrack">{[0, 1].map(() => <div class="wset">{rowB.map((w) => <span>{w}<i>✦</i></span>)}</div>)}</div></div>
       </div>
-      <h1 class="sr">{person.name} — designer and video editor</h1>
+      <h1 class="sr">{person.name} — {t.hero.h1}</h1>
 
       <img class="me" src="/work/hero-portrait.webp" alt="Faiq Ahmed" width="1000" height="1119" fetchpriority="high" data-me />
 

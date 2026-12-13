@@ -1,3 +1,4 @@
+import { posterize } from './posterize';
 import Lenis from 'lenis';
 import { gsap } from 'gsap';
 import { ScrollTrigger } from 'gsap/ScrollTrigger';
@@ -873,6 +874,7 @@ const boot = () => {
   if (reduced) { document.documentElement.classList.add("no-scrub"); dock(); footReveal(); work(); accordions(); mobileDock(); lightbox(); if (RESUME) resumeAt(RESUME); return; }
   if (!RESUME) intro();
   heroDepth();
+  { const me = $('[data-me]') as HTMLImageElement | null, st = $('[data-stage]'); if (me && st) setTimeout(() => posterize(me, st), RESUME ? 0 : 2250); }
   scrollMotion();
   megaHover();
   dock();
